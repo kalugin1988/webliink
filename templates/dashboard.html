@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <script src="https://unpkg.com/htmx.org@1.9.6"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>⚙️ {{.Title}}</h1>
+            <nav>
+                <a href="/">На главную</a>
+                <span class="user-info">{{.User.FullName}} ({{.User.Username}})</span>
+                <a href="/logout">Выйти</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="admin-section">
+            <h2>Добавить новую ссылку</h2>
+            <form hx-post="/admin/links" hx-target="#links-list" class="link-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="title">Заголовок:</label>
+                        <input type="text" id="title" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="group_name">Группа:</label>
+                        <input type="text" id="group_name" name="group_name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="url">URL:</label>
+                    <input type="url" id="url" name="url" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Описание (необязательно):</label>
+                    <textarea id="description" name="description" rows="3"></textarea>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="is_protected" name="is_protected">
+                        Защищенная ссылка (только для авторизованных пользователей)
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">Добавить ссылку</button>
+            </form>
+        </section>
+
+        <section class="admin-section">
+            <h2>Все ссылки</h2>
+            <div id="links-list" hx-get="/admin/links" hx-trigger="load, linkUpdated from:body">
+                Загрузка...
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Очистка формы после успешного добавления
+            document.body.addEventListener('linkUpdated', function() {
+                document.querySelector('.link-form').reset();
+            });
+        });
+    </script>
+</body>
+</html>

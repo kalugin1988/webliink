@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <script src="https://unpkg.com/htmx.org@1.9.6"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>📚 МАОУ - СОШ № 25</h1>
+            <nav>
+                <a href="/">Главная</a>
+                {{if .User}}
+                    {{if .User.IsAdmin}}
+                        <a href="/admin">Панель управления</a>
+                    {{end}}
+                    <span class="user-info">Привет, {{.User.FullName}}</span>
+                    <a href="/logout">Выйти</a>
+                {{else}}
+                    <a href="/login">Войти</a>
+                {{end}}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {{if not .IsAuthenticated}}
+        <div class="info-banner">
+            <p>🔒 Некоторые ссылки доступны только авторизованным пользователям. <a href="/login">Войдите</a> чтобы увидеть все.</p>
+        </div>
+        {{end}}
+
+        {{range $group, $links := .Groups}}
+        <section class="group-section">
+            <h2>{{$group}}</h2>
+            <div class="links-grid">
+                {{range $links}}
+                <div class="link-card {{if .IsProtected}}protected{{end}}">
+                    <div class="link-header">
+                        <h3><a href="{{.URL}}" target="_blank">{{.Title}}</a></h3>
+                        {{if .IsProtected}}
+                        <span class="protected-badge" title="Только для авторизованных пользователей">🔒</span>
+                        {{end}}
+                    </div>
+                    {{if .Description}}
+                    <p class="description">{{.Description}}</p>
+                    {{end}}
+                    <div class="link-meta">
+                        <span class="url">{{.URL}}</span>
+                        <span class="date">{{.CreatedAt}}</span>
+                    </div>
+                </div>
+                {{end}}
+            </div>
+        </section>
+        {{else}}
+        <div class="empty-state">
+            <h2>Пока нет ссылок</h2>
+            <p>Добавьте первую ссылку через панель управления</p>
+        </div>
+        {{end}}
+    </main>
+</body>
+</html>

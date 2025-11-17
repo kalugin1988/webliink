@@ -1,0 +1,41 @@
+<div class="edit-link-form" id="link-{{.Link.ID}}">
+    <h3>Редактировать ссылку</h3>
+    <form hx-put="/admin/links/{{.Link.ID}}" 
+          hx-target="#link-{{.Link.ID}}" 
+          hx-swap="outerHTML"
+          class="link-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="edit_title_{{.Link.ID}}">Заголовок:</label>
+                <input type="text" id="edit_title_{{.Link.ID}}" name="title" value="{{.Link.Title}}" required>
+            </div>
+            <div class="form-group">
+                <label for="edit_group_name_{{.Link.ID}}">Группа:</label>
+                <input type="text" id="edit_group_name_{{.Link.ID}}" name="group_name" value="{{.Link.GroupName}}" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="edit_url_{{.Link.ID}}">URL:</label>
+            <input type="url" id="edit_url_{{.Link.ID}}" name="url" value="{{.Link.URL}}" required>
+        </div>
+        <div class="form-group">
+            <label for="edit_description_{{.Link.ID}}">Описание:</label>
+            <textarea id="edit_description_{{.Link.ID}}" name="description" rows="3">{{.Link.Description}}</textarea>
+        </div>
+        <div class="form-group checkbox-group">
+            <label>
+                <input type="checkbox" id="edit_is_protected_{{.Link.ID}}" name="is_protected" {{if .Link.IsProtected}}checked{{end}}>
+                Защищенная ссылка (только для авторизованных пользователей)
+            </label>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <button type="button" class="btn btn-secondary" 
+                    hx-get="/admin/links" 
+                    hx-target="#link-{{.Link.ID}}"
+                    hx-swap="outerHTML">
+                Отмена
+            </button>
+        </div>
+    </form>
+</div>

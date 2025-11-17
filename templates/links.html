@@ -1,0 +1,38 @@
+<div class="links-list">
+    {{range .Links}}
+    <div class="link-item {{if .IsProtected}}protected{{end}}" id="link-{{.ID}}">
+        <div class="link-header">
+            <h3>{{.Title}}</h3>
+            <div class="link-actions">
+                {{if .IsProtected}}
+                <span class="protected-indicator" title="Защищенная ссылка">🔒</span>
+                {{end}}
+                <button class="btn btn-edit" 
+                        hx-get="/admin/links/{{.ID}}/edit"
+                        hx-target="#link-{{.ID}}"
+                        hx-swap="outerHTML">
+                    ✏️ Редактировать
+                </button>
+                <button class="btn btn-danger" 
+                        hx-delete="/admin/links/{{.ID}}"
+                        hx-confirm="Удалить эту ссылку?">
+                    🗑️ Удалить
+                </button>
+            </div>
+        </div>
+        <div class="link-details">
+            <p><strong>URL:</strong> <a href="{{.URL}}" target="_blank">{{.URL}}</a></p>
+            <p><strong>Группа:</strong> {{.GroupName}}</p>
+            {{if .Description}}
+            <p><strong>Описание:</strong> {{.Description}}</p>
+            {{end}}
+            <p><strong>Защита:</strong> {{if .IsProtected}}Да{{else}}Нет{{end}}</p>
+            <p><strong>Добавлено:</strong> {{.CreatedAt}}</p>
+        </div>
+    </div>
+    {{else}}
+    <div class="empty-state">
+        <p>Нет добавленных ссылок</p>
+    </div>
+    {{end}}
+</div>
